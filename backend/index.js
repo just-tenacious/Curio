@@ -9,6 +9,7 @@ const analysisRoutes = require("./routes/analysisRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
 const otpRoutes = require("./routes/otpRoutes");
 const adminCountsRoute = require("./routes/adminCountsRoute");
+const recommendationDetailRoutes = require("./routes/recommendationDetailRoutes");
 
 const MAX_BODY_SIZE = 1e6;
 
@@ -56,8 +57,9 @@ const server = http.createServer(async (req, res) => {
       if (await styleRoutes(req, res, url)) return;
       if (await analysisRoutes(req, res, data, url)) return;  
       if (await recommendationRoutes(req, res, data, url)) return;
-      if( await otpRoutes(req , res , data , url) ) return;  
-      if( await adminCountsRoute(req , res , data , url) ) return;
+      if (await otpRoutes(req , res , data , url) ) return;  
+      if (await adminCountsRoute(req , res , data , url) ) return;
+      if (await recommendationDetailRoutes(req , res , data , url) ) return;
 
       // fallback 404
       if (!res.headersSent) {
